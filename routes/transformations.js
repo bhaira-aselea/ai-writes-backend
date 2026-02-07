@@ -2,6 +2,7 @@ import express from 'express';
 import { body } from 'express-validator';
 import * as transformationController from '../controllers/TransformationController.js';
 import { TRANSFORMATION_MODES, TARGET_AUDIENCES, VERBOSITY_LEVELS } from '../configs/constants.js';
+import { optionalAuth } from '../utils/authMiddleware.js';
 
 const router = express.Router();
 
@@ -10,6 +11,7 @@ const router = express.Router();
  * Transform text using Gemini AI
  */
 router.post('/transform',
+  optionalAuth, // Allow both guest and authenticated users
   body('originalText')
     .trim()
     .notEmpty().withMessage('Original text is required')
@@ -34,6 +36,7 @@ router.post('/transform',
  * Get transformation history
  */
 router.get('/transformations',
+  optionalAuth,
   transformationController.getTransformations
 );
 
@@ -42,6 +45,7 @@ router.get('/transformations',
  * Get a single transformation by ID
  */
 router.get('/transformations/:id',
+  optionalAuth,
   transformationController.getTransformationById
 );
 
@@ -50,6 +54,7 @@ router.get('/transformations/:id',
  * Delete a transformation
  */
 router.delete('/transformations/:id',
+  optionalAuth,
   transformationController.deleteTransformation
 );
 

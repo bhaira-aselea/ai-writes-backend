@@ -36,8 +36,10 @@ export function requestLogger(req, res, next) {
  */
 export function corsConfig() {
   const allowedOrigins = [
-    "http://localhost:5173",
-    process.env.CORS_ORIGIN,        // Vercel frontend
+    "http://localhost:5173",         // Client dev server
+    "http://localhost:8080",         // Admin panel dev server
+    "http://localhost:5174",         // Alternate dev port
+    process.env.CORS_ORIGIN,        // Production frontend
   ].filter(Boolean);                // removes undefined/null
 
   return {
@@ -54,7 +56,7 @@ export function corsConfig() {
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Admin-Key"],
   };
 }
 

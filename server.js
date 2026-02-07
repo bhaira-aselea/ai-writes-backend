@@ -5,6 +5,7 @@ import { connectDB } from './configs/database.js';
 import { getEnvConfig } from './configs/environment.js';
 import { requestLogger, corsConfig } from './utils/middleware.js';
 import { errorHandler, notFoundHandler } from './utils/errorHandler.js';
+import { seedDefaults } from './utils/seed.js';
 import routes from './routes/index.js';
 
 const app = express();
@@ -28,6 +29,9 @@ async function startServer() {
   try {
     // Connect to MongoDB
     await connectDB();
+
+    // Seed default data if empty
+    await seedDefaults();
 
     // Start listening
     const server = app.listen(config.port, '0.0.0.0', () => {
